@@ -7,12 +7,20 @@ Launch: Saturday 2027-01-16. Feature freeze: Wednesday 2027-01-13.
 ## Week 1 (Dec 14 to 20): logic proven, ugly build live on phones
 
 - [x] W1-0 Core scaffold: level, rules, state, solver, generator, daily seed, tests, placeholder scene. (Done in the planning session; 1179 checks green on Godot 4.7.2.)
-- [ ] W1-1 (1.0 h) Repo + Pages. Create the repo, push, enable Pages from GitHub Actions, point exhaustednormie.com at it, enforce HTTPS. Exit: the placeholder raid loads at the real URL.
-- [ ] W1-2 (1.0 h) Phone smoke test. iPhone Safari, Android Chrome, and the YouTube in-app browser (tap the link from your channel page inside the YouTube app). Record for each: loads yes/no, seconds to first frame on mobile data, taps register, "generate + solve" ms from the footer, same raid on all devices. Confirm in desktop DevTools that `index.wasm` arrives with `content-encoding: gzip`.
+- [x] W1-1 (1.0 h) Repo + Pages. Create the repo, push, enable Pages from GitHub Actions, point exhaustednormie.com at it, enforce HTTPS. Exit: the placeholder raid loads at the real URL. 
+    - Done: Pages on exhaustednormie.com via Actions; Namecheap A/AAAA/www CNAME, domain verified, HTTPS enforced. Size is 10 MB, content-encoding is gzip.
+- [ ] W1-2 (1.0 h) Phone smoke test. iPhone Safari, Android Chrome, and the YouTube in-app browser (tap the link from your channel page inside the YouTube app). Record for each: loads yes/no, seconds to first frame on mobile data, taps register, "generate + solve" ms from the footer, same raid on all devices. Confirm in desktop DevTools that `index.wasm` arrives with `content-encoding: gzip`. 
+    - Status 14 Dec. 2026 (relevant to both tasks `W1-1` and `W1-2`): Core logic, tests, placeholder scene and web export are in the repo.
+    - One commit (976e8ad) is pushed to github.com/ExhaustedNormie/hive-raid, and local and remote are in sync.
+    - The site deploys from GitHub Actions to exhaustednormie.github.io/hive-raid/
+    - On https://exhaustednormie.github.io/hive-raid/, index.wasm gives 10'255 kB and `gzip` as `Content-Encoding`. Confirmed for deksktop DevTools on Opera.
+    - Test on computer opera, using developer tools, it comes out to 1.13 seconds. Taps work.
+    - Tested on iPhone Safari, and it takes maybe 3-4 seconds to load. Probably wifi connection doesn't help. Taps work. If I reload page, under 2 seconds, but not sure if it is because it connects to my wifi or my cell network.
 - [ ] W1-3 (2.0 h) Play 20 generated raids with `tools/daily_tool.gd --verbose` and the placeholder scene. Write down what feels dull or unfair. Tune the constants at the top of `core/raid_generator.gd`, bump `GEN_VERSION`, re-record the golden test.
 - [ ] W1-4 (1.5 h) Daily loader: `game/` loads `data/daily/<date>.json` when it exists and falls back to the generator. Bake launch day + 30 days. Test: every baked file validates and its `max_score` matches the solver.
 - [ ] W1-5 (1.0 h) Save: first-run-of-the-day result and streak in `user://save.json`, with a pure `core/` function for "what does a finished run do to the streak". Missing or corrupt save = fresh start.
 - [ ] W1-6 (1.5 h) Buffer. If unused: start W2-1.
+    - Question: add a branded loading screen to the HTML shell (1.0 h)? The 10 MB gzipped engine wasm cannot shrink, so the first load can only be made to feel intentional. Desktop first load is 1.13 s on 250 Mbit; on a phone it felt 1 to 2 s slower than wanted. Decide after the W1-2 mobile-data numbers (first and second visit). If yes, it takes 1.0 h of this buffer.
 
 ## Week 2 (Dec 21 to 27): the whole daily loop on placeholder shapes
 

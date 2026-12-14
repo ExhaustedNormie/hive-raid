@@ -42,3 +42,6 @@ godot --headless --path . --export-release "Web" build/web/index.html
 | `docs/RULES.md` | The ruleset and every ruling on it |
 | `docs/TASKS.md` | The backlog, week by week |
 | `CLAUDE.md` | Rules for Claude Code in this repo |
+
+<br>
+Copyright © 2026 Exhausted Normie. All rights reserved.
