@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.translation
+export_credentials.cfg
+
+# Builds
+build/
+
+# Never commit plaintext member codes. Only hashes go in data/members.json.
+data/members_plain*.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
