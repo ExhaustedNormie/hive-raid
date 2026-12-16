@@ -44,6 +44,7 @@ godot --headless --path . --export-release "Web" build/web/index.html
 - Locked, do not propose alternatives: Godot 4.7, GDScript, GitHub Pages, static hosting, Patreon / Ko-fi member codes, single-threaded Compatibility web export.
 - Not in v0.1: accounts, servers, leaderboards, ads, analytics beyond a page counter, the other fake-ad layers, custom 3D models, localisation.
 - Placeholder shapes until the Week 3 art ticket.
+- Never write absolute local paths (/Users/...) into committed files; use repo-relative paths.
 
 ## Definition of done
 

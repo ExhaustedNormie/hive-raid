@@ -13,3 +13,6 @@ data/members_plain*.txt
 .DS_Store
 Thumbs.db
 *.tmp
+
+# plan file
+Hive-Raid*.md
